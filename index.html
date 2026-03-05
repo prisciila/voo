@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Airport - Herança POO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="dashboard">
+        <div class="brand">
+            <h1>AIR CONTROL <span>PRO</span></h1>
+            <div class="selector">
+                <button onclick="trocarAeronave('jato')">Jato</button>
+                <button onclick="trocarAeronave('carga')">Cargueiro</button>
+            </div>
+        </div>
+
+        <div class="telemetry">
+            <div class="card"><small>CÓDIGO</small><span id="info-codigo">---</span></div>
+            <div class="card"><small>STATUS</small><span id="info-status">---</span></div>
+            <div class="card"><small>ALTITUDE</small><span><span id="info-altitude">0</span> ft</span></div>
+            <div class="card"><small>DADOS ESPECÍFICOS</small><span id="info-especifica">---</span></div>
+        </div>
+
+        <div class="actions">
+            <!-- Controles dinâmicos Jato -->
+            <div id="controles-jato" class="extra-group">
+                <button class="btn tech" onclick="meuVoo.ativarSupersonico()">⚡ Super</button>
+                <button class="btn tech" onclick="meuVoo.desativarSupersonico()">🐌 Normal</button>
+            </div>
+
+            <!-- Controles dinâmicos Carga -->
+            <div id="controles-carga" class="extra-group">
+                <input type="text" id="input-item" placeholder="Item">
+                <input type="number" id="input-peso" placeholder="kg">
+                <button class="btn tech" onclick="acaoEmbarcar()">📦 Embarcar</button>
+            </div>
+
+            <button class="btn takeoff" onclick="meuVoo.decolar()">Decolar</button>
+            <button class="btn land" onclick="meuVoo.pousar()">Pousar</button>
+        </div>
+    </nav>
+
+    <main class="world">
+        <div id="log-sistema">Aguardando comando...</div>
+
+        <div id="area-manifesto" class="manifesto-panel" style="display:none;">
+            <h5>📋 MANIFESTO DE CARGA</h5>
+            <div class="bar-bg"><div id="carga-fill" class="bar-fill"></div></div>
+            <ul id="lista-itens"></ul>
+        </div>
+
+        <div class="cloud c1">☁️</div>
+        <img id="aviao" src="https://static.vecteezy.com/system/resources/thumbnails/037/277/866/small/flying-airplane-isolated-on-background-3d-rendering-illustration-free-png.png">
+        
+        <div class="runway start">GRU</div>
+        <div class="runway end">GIG</div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
